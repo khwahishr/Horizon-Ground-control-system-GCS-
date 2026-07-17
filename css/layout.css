@@ -1,0 +1,138 @@
+/*
+ * Horizon GCS – Layout Stylesheet
+ * CSS Grid (dashboard) and Flexbox (top bar, columns) layout definitions.
+ * Follows the 3-column layout from architecture.md §4.2.
+ */
+
+
+/* ============================================================
+   1. TOP CONTROL BAR
+   ============================================================ */
+
+.top-bar {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-sm);
+  padding: var(--space-xs) var(--space-md);
+  background-color: #0F1D30;
+  border-bottom: 1px solid var(--border-panel);
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.3);
+}
+
+.top-bar__brand {
+  display: flex;
+  align-items: center;
+  gap: var(--space-xs);
+  flex-shrink: 0;
+}
+
+.top-bar__brand h1 {
+  font-size: var(--font-size-h3);
+  font-weight: var(--font-weight-semibold);
+  letter-spacing: -0.01em;
+}
+
+.top-bar__status {
+  display: flex;
+  align-items: center;
+  gap: var(--space-xs);
+  font-size: var(--font-size-small);
+  color: var(--text-disabled);
+}
+
+.top-bar__controls {
+  display: flex;
+  align-items: center;
+  gap: var(--space-xs);
+  flex-wrap: wrap;
+}
+
+
+/* ============================================================
+   2. MAIN DASHBOARD GRID
+   ============================================================ */
+
+.dashboard {
+  display: grid;
+  grid-template-columns: 1fr 2fr 1fr;
+  gap: var(--space-md);
+  padding: var(--space-md);
+  min-height: calc(100vh - 52px); /* viewport minus top bar height */
+}
+
+
+/* ============================================================
+   3. COLUMN STACKING (Left, Center, Right)
+   ============================================================ */
+
+.dashboard__column {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-md);
+}
+
+/* Left column panels should not grow excessively */
+.dashboard__column--left .panel {
+  flex-shrink: 0;
+}
+
+/* Center column — graphs fill available space */
+.dashboard__column--center .panel {
+  flex: 1;
+}
+
+/* Right column — map gets priority height, others flex */
+.dashboard__column--right .panel {
+  flex-shrink: 0;
+}
+
+.dashboard__column--right .panel--map {
+  flex: 1;
+}
+
+
+/* ============================================================
+   4. PANEL INTERNAL LAYOUTS
+   ============================================================ */
+
+/* Graphs panel uses vertical stacking for chart rows */
+.graphs-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-xs);
+}
+
+/* If odd number of graphs, last one spans full width */
+.graphs-grid .graph-container:last-child:nth-child(odd) {
+  grid-column: 1 / -1;
+}
+
+
+/* ============================================================
+   5. RESPONSIVE ADJUSTMENTS
+   ============================================================ */
+
+/* For narrower viewports — stack columns vertically */
+@media (max-width: 1200px) {
+  .dashboard {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .dashboard__column--right {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (max-width: 800px) {
+  .dashboard {
+    grid-template-columns: 1fr;
+  }
+
+  .top-bar {
+    flex-wrap: wrap;
+  }
+}

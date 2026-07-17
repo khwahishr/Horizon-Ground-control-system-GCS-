@@ -1,0 +1,584 @@
+/*
+ * Horizon GCS – Main Stylesheet
+ * Global design tokens, reset, base styles, utility classes, and component styles.
+ * Follows the design system defined in Docs/design.md.
+ * No blue colors anywhere.
+ */
+
+/* ============================================================
+   1. DESIGN TOKENS (CSS Custom Properties)
+   ============================================================ */
+
+:root {
+  /* --- Backgrounds --- */
+  --bg-page: #0D1B2A;
+  --bg-panel: #16233C;
+
+  /* --- Text --- */
+  --text-primary: #E8ECF1;
+  --text-secondary: #A8B5C8;
+  --text-disabled: #5A6A80;
+  --text-label: #8A9BB0;
+
+  /* --- Borders & Dividers --- */
+  --border-panel: #253A54;
+  --border-divider: #253A54;
+  --border-button: #3A5070;
+
+  /* --- Accent Colors --- */
+  --accent-error: #EF5350;
+  --accent-success: #4CAF50;
+  --accent-warning: #FFCA28;
+
+  /* --- Spacing (8px base) --- */
+  --space-xs: 8px;
+  --space-sm: 16px;
+  --space-md: 24px;
+  --space-lg: 32px;
+
+  /* --- Typography --- */
+  --font-family: "Roboto", "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-size-root: 16px;
+  --font-size-h1: 24px;
+  --font-size-h2: 20px;
+  --font-size-h3: 18px;
+  --font-size-body: 14px;
+  --font-size-small: 12px;
+  --font-size-value: 16px;
+
+  --font-weight-regular: 400;
+  --font-weight-medium: 500;
+  --font-weight-semibold: 600;
+
+  /* --- Borders --- */
+  --radius-sm: 4px;
+  --radius-md: 6px;
+
+  /* --- Shadows --- */
+  --shadow-panel: 0 1px 3px rgba(0, 0, 0, 0.25);
+}
+
+
+/* ============================================================
+   2. RESET / NORMALIZE (Minimal)
+   ============================================================ */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  font-size: var(--font-size-root);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  font-family: var(--font-family);
+  font-size: var(--font-size-body);
+  font-weight: var(--font-weight-regular);
+  color: var(--text-primary);
+  background-color: var(--bg-page);
+  line-height: 1.5;
+  min-height: 100vh;
+}
+
+img, video, canvas {
+  display: block;
+  max-width: 100%;
+}
+
+button {
+  font-family: inherit;
+  cursor: pointer;
+}
+
+ul, ol {
+  list-style: none;
+}
+
+a {
+  color: var(--text-primary);
+  text-decoration: none;
+}
+
+
+/* ============================================================
+   3. BASE TYPOGRAPHY
+   ============================================================ */
+
+h1 {
+  font-size: var(--font-size-h1);
+  font-weight: var(--font-weight-semibold);
+  color: var(--text-primary);
+  letter-spacing: -0.02em;
+}
+
+h2 {
+  font-size: var(--font-size-h2);
+  font-weight: var(--font-weight-semibold);
+  color: var(--text-primary);
+}
+
+h3 {
+  font-size: var(--font-size-h3);
+  font-weight: var(--font-weight-medium);
+  color: var(--text-primary);
+}
+
+p {
+  font-size: var(--font-size-body);
+  color: var(--text-secondary);
+}
+
+
+/* ============================================================
+   4. UTILITY CLASSES
+   ============================================================ */
+
+/* Text utilities */
+.text-muted {
+  color: var(--text-disabled);
+}
+
+.text-label {
+  font-size: var(--font-size-small);
+  color: var(--text-label);
+  font-weight: var(--font-weight-regular);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.value-highlight {
+  font-size: var(--font-size-value);
+  font-weight: var(--font-weight-medium);
+  color: var(--text-primary);
+  font-feature-settings: "tnum" 1;
+}
+
+/* Status text */
+.status-ok {
+  color: var(--accent-success);
+}
+
+.status-warn {
+  color: var(--accent-warning);
+}
+
+.status-fault {
+  color: var(--accent-error);
+}
+
+
+/* ============================================================
+   5. PANEL / CARD COMPONENT
+   ============================================================ */
+
+.panel {
+  background-color: var(--bg-panel);
+  border: 1px solid var(--border-panel);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-panel);
+  overflow: hidden;
+}
+
+.panel-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: var(--space-xs) var(--space-sm);
+  border-bottom: 1px solid var(--border-divider);
+}
+
+.panel-header h3 {
+  font-size: var(--font-size-body);
+  font-weight: var(--font-weight-semibold);
+  color: var(--text-primary);
+}
+
+.panel-body {
+  padding: var(--space-sm);
+}
+
+
+/* ============================================================
+   6. STATUS INDICATOR DOTS
+   ============================================================ */
+
+.status-dot {
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background-color: var(--text-disabled);
+  vertical-align: middle;
+  margin-right: var(--space-xs);
+}
+
+.status-dot--ok {
+  background-color: var(--accent-success);
+}
+
+.status-dot--warn {
+  background-color: var(--accent-warning);
+}
+
+.status-dot--fault {
+  background-color: var(--accent-error);
+}
+
+
+/* ============================================================
+   7. BUTTONS
+   ============================================================ */
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 6px 14px;
+  font-size: var(--font-size-body);
+  font-weight: var(--font-weight-medium);
+  line-height: 1.4;
+  border: 1px solid var(--border-button);
+  border-radius: var(--radius-sm);
+  background-color: var(--bg-panel);
+  color: var(--text-primary);
+  transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+  white-space: nowrap;
+}
+
+.btn:hover {
+  background-color: var(--bg-page);
+  border-color: var(--text-disabled);
+}
+
+.btn:focus-visible {
+  outline: 2px solid var(--text-secondary);
+  outline-offset: 2px;
+}
+
+.btn:active {
+  background-color: var(--border-divider);
+}
+
+/* Success variant (Start, Connect) */
+.btn-success {
+  color: var(--accent-success);
+  border-color: var(--accent-success);
+}
+
+.btn-success:hover {
+  background-color: rgba(76, 175, 80, 0.15);
+  border-color: var(--accent-success);
+}
+
+/* Danger variant (Stop, Emergency) */
+.btn-danger {
+  color: var(--accent-error);
+  border-color: var(--accent-error);
+}
+
+.btn-danger:hover {
+  background-color: rgba(239, 83, 80, 0.15);
+  border-color: var(--accent-error);
+}
+
+/* Default variant (Export, Reset, Sync) */
+.btn-default {
+  color: var(--text-secondary);
+  border-color: var(--border-button);
+}
+
+/* Dropdown styling */
+.btn-select {
+  font-family: var(--font-family);
+  font-size: var(--font-size-body);
+  font-weight: var(--font-weight-medium);
+  padding: 6px 14px;
+  border: 1px solid var(--border-button);
+  border-radius: var(--radius-sm);
+  background-color: var(--bg-panel);
+  color: var(--text-secondary);
+  cursor: pointer;
+  white-space: nowrap;
+  line-height: 1.4;
+  appearance: auto;
+}
+
+.btn-select:hover {
+  border-color: var(--text-disabled);
+}
+
+.btn-select:focus-visible {
+  outline: 2px solid var(--text-secondary);
+  outline-offset: 2px;
+}
+
+/* Simulator toggle button */
+.btn-simulator {
+  color: #FF9800;
+  border-color: #FF9800;
+}
+
+.btn-simulator:hover {
+  background-color: rgba(255, 152, 0, 0.15);
+  border-color: #FF9800;
+}
+
+.btn-simulator.active {
+  background-color: #E65100;
+  color: #FFFFFF;
+  border-color: #E65100;
+}
+
+.btn-simulator.active:hover {
+  background-color: #BF360C;
+  border-color: #BF360C;
+}
+
+
+/* ============================================================
+   8. TELEMETRY VALUE ROWS
+   ============================================================ */
+
+.telemetry-row {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  padding: 4px 0;
+  border-bottom: 1px solid var(--border-divider);
+}
+
+.telemetry-row:last-child {
+  border-bottom: none;
+}
+
+.telemetry-label {
+  font-size: var(--font-size-small);
+  color: var(--text-label);
+  font-weight: var(--font-weight-regular);
+  flex-shrink: 0;
+}
+
+.telemetry-value {
+  font-size: var(--font-size-value);
+  font-weight: var(--font-weight-medium);
+  color: var(--text-primary);
+  font-feature-settings: "tnum" 1;
+  text-align: right;
+}
+
+.telemetry-unit {
+  font-size: var(--font-size-small);
+  color: var(--text-disabled);
+  margin-left: 4px;
+}
+
+
+/* ============================================================
+   9. ERROR CODE DISPLAY
+   ============================================================ */
+
+.error-code-display {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+  padding: var(--space-xs) 0;
+}
+
+.error-code-digits {
+  display: flex;
+  gap: 4px;
+}
+
+.error-digit {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 32px;
+  font-size: var(--font-size-h3);
+  font-weight: var(--font-weight-semibold);
+  font-feature-settings: "tnum" 1;
+  border: 1px solid var(--border-panel);
+  border-radius: var(--radius-sm);
+  background-color: var(--bg-page);
+  color: var(--text-primary);
+}
+
+.error-digit--fault {
+  color: var(--accent-error);
+  border-color: var(--accent-error);
+  background-color: rgba(239, 83, 80, 0.15);
+}
+
+.error-code-label {
+  font-size: var(--font-size-small);
+  color: var(--text-label);
+}
+
+.error-code-status {
+  font-size: var(--font-size-small);
+  font-weight: var(--font-weight-medium);
+  padding: 2px 8px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--accent-success);
+  color: var(--accent-success);
+}
+
+.error-code-status--warn {
+  border-color: var(--accent-warning);
+  color: var(--accent-warning);
+}
+
+.error-code-status--fault {
+  border-color: var(--accent-error);
+  color: var(--accent-error);
+}
+
+
+/* ============================================================
+  10. GRAPH CANVAS CONTAINERS
+   ============================================================ */
+
+.graph-container {
+  position: relative;
+  width: 100%;
+  padding: var(--space-xs);
+  border-bottom: 1px solid var(--border-divider);
+}
+
+.graph-container:last-child {
+  border-bottom: none;
+}
+
+.graph-container canvas {
+  width: 100% !important;
+  height: 200px !important;
+}
+
+.graph-label {
+  font-size: var(--font-size-small);
+  color: var(--text-label);
+  margin-bottom: 4px;
+  font-weight: var(--font-weight-medium);
+}
+
+
+/* ============================================================
+  11. MAP CONTAINER
+   ============================================================ */
+
+.map-container {
+  width: 100%;
+  height: 250px;
+  background-color: var(--bg-page);
+  border-radius: var(--radius-sm);
+}
+
+
+/* ============================================================
+  12. ORIENTATION CONTAINER
+   ============================================================ */
+
+.orientation-container {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 240px;
+  background-color: var(--bg-panel);
+  border-radius: var(--radius-sm);
+}
+
+.orientation-container canvas {
+  max-width: 100%;
+  max-height: 100%;
+}
+
+
+/* ============================================================
+  13. VIDEO CONTAINER
+   ============================================================ */
+
+.video-wrapper {
+  width: 100%;
+  background-color: #0A0A0A;
+  border-radius: var(--radius-sm);
+  overflow: hidden;
+  aspect-ratio: 16 / 9;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.video-wrapper video {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.video-placeholder {
+  color: var(--text-disabled);
+  font-size: var(--font-size-body);
+}
+
+.video-controls {
+  display: flex;
+  align-items: center;
+  gap: var(--space-xs);
+  padding-top: var(--space-xs);
+}
+
+.video-controls select {
+  font-family: var(--font-family);
+  font-size: var(--font-size-small);
+  padding: 4px 8px;
+  border: 1px solid var(--border-button);
+  border-radius: var(--radius-sm);
+  background-color: var(--bg-panel);
+  color: var(--text-primary);
+  flex: 1;
+}
+
+.video-controls select:focus-visible {
+  outline: 2px solid var(--text-secondary);
+  outline-offset: 2px;
+}
+
+
+/* ============================================================
+  14. COMMAND LOG
+   ============================================================ */
+
+.command-log {
+  max-height: 100px;
+  overflow-y: auto;
+  font-size: var(--font-size-small);
+  color: var(--text-secondary);
+  border-top: 1px solid var(--border-divider);
+  padding-top: var(--space-xs);
+  margin-top: var(--space-xs);
+}
+
+.command-log-entry {
+  padding: 2px 0;
+  font-feature-settings: "tnum" 1;
+}
+
+
+/* ============================================================
+  15. MISSION CONTROL BUTTONS
+   ============================================================ */
+
+.mission-btn-group {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xs);
+}
